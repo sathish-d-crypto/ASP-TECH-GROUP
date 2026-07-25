@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASP TECH GROUP — Your Vision, Our Technology</title>
+<meta name="description" content="ASP Tech Group builds websites, apps, and content that grow your business — web development, app development, and content creation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#05070c;
+  --navy:#0a1024;
+  --navy2:#0d1530;
+  --panel:#0e1730;
+  --line:rgba(150,180,255,0.12);
+  --blue:#2f6fed;
+  --blue2:#1447c9;
+  --cyan:#4fd6ff;
+  --chrome:#c9d3de;
+  --chrome-dim:#8891a3;
+  --text:#eef2fb;
+  --text-dim:#a3adc4;
+  --radius:16px;
+  --maxw:1180px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--black);
+  color:var(--text);
+  font-family:'Inter',sans-serif;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--blue);color:#fff;}
+h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;letter-spacing:-0.02em;}
+a{text-decoration:none;color:inherit;}
+ul{list-style:none;}
+img{max-width:100%;display:block;}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+.mono{font-family:'JetBrains Mono',monospace;}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+}
+
+/* background circuit texture */
+.bg-grid{
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  background-image:
+    linear-gradient(rgba(79,214,255,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(79,214,255,0.035) 1px, transparent 1px);
+  background-size:56px 56px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+}
+.glow-orb{
+  position:fixed; border-radius:50%; filter:blur(90px); z-index:0; pointer-events:none; opacity:0.35;
+}
+.glow-orb.one{width:520px;height:520px;background:var(--blue2);top:-120px;left:-160px;}
+.glow-orb.two{width:460px;height:460px;background:var(--cyan);top:30%;right:-200px;opacity:0.18;}
+.glow-orb.three{width:420px;height:420px;background:var(--blue);bottom:-160px;left:20%;opacity:0.18;}
+
+/* ---------- NAV ---------- */
+header{
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  backdrop-filter:blur(14px);
+  background:rgba(5,7,12,0.65);
+  border-bottom:1px solid transparent;
+  transition:border-color .3s ease, background .3s ease;
+}
+header.scrolled{border-bottom-color:var(--line); background:rgba(5,7,12,0.88);}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px;}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.15rem;letter-spacing:-0.01em;}
+.brand-mark{
+  width:38px;height:38px;border-radius:10px;
+  background:linear-gradient(135deg, var(--chrome), var(--blue) 55%, var(--cyan));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Space Grotesk',sans-serif;font-weight:700;color:#04070f;font-size:.85rem;
+  box-shadow:0 0 0 1px rgba(255,255,255,0.15) inset, 0 4px 18px rgba(47,111,237,0.35);
+}
+.brand small{display:block;font-family:'Inter',sans-serif;font-weight:500;color:var(--text-dim);font-size:.62rem;letter-spacing:0.14em;margin-top:2px;}
+.nav-links{display:flex;gap:34px;align-items:center;}
+.nav-links a{font-size:.92rem;color:var(--text-dim);position:relative;padding:6px 0;transition:color .25s;}
+.nav-links a:hover{color:var(--text);}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--cyan);transition:width .25s ease;}
+.nav-links a:hover::after{width:100%;}
+.nav-cta{
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg, var(--blue), var(--blue2));
+  color:#fff;padding:10px 20px;border-radius:999px;font-size:.88rem;font-weight:600;
+  box-shadow:0 6px 20px rgba(47,111,237,0.35);
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(47,111,237,0.5);}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:200;width:26px;}
+.burger span{display:block;height:2px;width:100%;background:var(--text);border-radius:2px;transition:transform .3s ease, opacity .3s ease;}
+.burger.active span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.burger.active span:nth-child(2){opacity:0;}
+.burger.active span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+.mobile-menu{
+  position:fixed;top:0;right:0;bottom:0;z-index:90;
+  width:min(340px, 82vw);
+  background:linear-gradient(160deg, rgba(13,18,36,0.98), rgba(5,7,12,0.98));
+  border-left:1px solid var(--line);
+  display:flex;flex-direction:column;
+  padding:100px 30px 40px;
+  transform:translateX(100%); transition:transform .4s cubic-bezier(.77,0,.18,1);
+  box-shadow:-20px 0 60px rgba(0,0,0,0.5);
+}
+.mobile-menu.open{transform:translateX(0);}
+.mobile-backdrop{
+  position:fixed;inset:0;z-index:85;background:rgba(2,3,7,0.6);backdrop-filter:blur(3px);
+  opacity:0;pointer-events:none;transition:opacity .35s ease;
+}
+.mobile-backdrop.open{opacity:1;pointer-events:auto;}
+.mobile-menu a{
+  font-family:'Space Grotesk',sans-serif;font-size:1.15rem;font-weight:600;color:var(--text);
+  padding:16px 4px;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;
+  transition:color .25s ease, padding-left .25s ease;
+}
+.mobile-menu a:hover{color:var(--cyan);padding-left:10px;}
+.mobile-menu a::after{content:'→';font-size:1rem;opacity:.4;font-family:'Inter',sans-serif;}
+.mobile-menu .nav-cta{
+  margin-top:28px;justify-content:center;display:flex;text-align:center;border-bottom:none;padding:15px 22px;
+}
+.mobile-menu .nav-cta::after{content:'';}
+.mobile-menu-foot{margin-top:auto;padding-top:20px;border-top:1px solid var(--line);font-size:.78rem;color:var(--text-dim);}
+
+/* ---------- HERO ---------- */
+.hero{
+  position:relative;z-index:1;
+  min-height:100vh;
+  display:flex;align-items:center;
+  padding:150px 0 90px;
+}
+.hero-inner{display:grid;grid-template-columns:1.15fr 0.85fr;gap:56px;align-items:center;}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:0.12em;
+  color:var(--cyan);text-transform:uppercase;
+  padding:7px 14px;border:1px solid var(--line);border-radius:999px;
+  background:rgba(79,214,255,0.05);
+  opacity:0;transform:translateY(14px);animation:riseIn .8s ease forwards .1s;
+}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);animation:pulseDot 1.8s infinite;}
+@keyframes pulseDot{0%,100%{opacity:1;}50%{opacity:.3;}}
+
+h1.hero-title{
+  font-size:clamp(2.6rem, 5.6vw, 4.6rem);
+  line-height:1.03;font-weight:700;margin:22px 0 22px;
+  opacity:0;transform:translateY(18px);animation:riseIn .8s ease forwards .25s;
+}
+h1.hero-title .grad{
+  background:linear-gradient(100deg, var(--chrome) 0%, var(--blue) 45%, var(--cyan) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-sub{
+  font-size:1.08rem;color:var(--text-dim);max-width:520px;line-height:1.65;
+  opacity:0;transform:translateY(18px);animation:riseIn .8s ease forwards .4s;
+}
+.hero-actions{display:flex;gap:16px;margin-top:36px;flex-wrap:wrap;
+  opacity:0;transform:translateY(18px);animation:riseIn .8s ease forwards .55s;}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:12px;font-weight:600;font-size:.95rem;
+  transition:transform .25s ease, box-shadow .25s ease, background .25s ease;cursor:pointer;border:none;
+}
+.btn-primary{
+  background:linear-gradient(135deg, var(--blue), var(--blue2));color:#fff;
+  box-shadow:0 8px 26px rgba(47,111,237,0.4);
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(47,111,237,0.55);}
+.btn-ghost{
+  background:transparent;color:var(--text);border:1px solid var(--line);
+}
+.btn-ghost:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-3px);}
+
+@keyframes riseIn{to{opacity:1;transform:translateY(0);}}
+
+.hero-stats{display:flex;gap:34px;margin-top:52px;flex-wrap:wrap;
+  opacity:0;transform:translateY(18px);animation:riseIn .8s ease forwards .7s;}
+.stat b{font-family:'Space Grotesk',sans-serif;font-size:1.7rem;display:block;color:var(--text);}
+.stat span{font-size:.78rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.06em;}
+
+/* hero visual */
+.hero-visual{position:relative;height:460px;}
+.orbit-card{
+  position:absolute;border-radius:18px;border:1px solid var(--line);
+  background:linear-gradient(160deg, rgba(20,30,55,0.75), rgba(9,13,25,0.75));
+  backdrop-filter:blur(10px);
+  padding:20px;box-shadow:0 20px 50px rgba(0,0,0,0.5);
+}
+.orbit-card h4{font-size:.85rem;margin-bottom:6px;}
+.orbit-card p{font-size:.74rem;color:var(--text-dim);}
+.oc1{width:230px;top:0;right:20px;animation:float1 7s ease-in-out infinite;}
+.oc2{width:190px;bottom:96px;left:0;animation:float2 8s ease-in-out infinite;}
+.oc3{width:170px;bottom:0;right:0;animation:float1 6.5s ease-in-out infinite reverse;}
+@keyframes float1{0%,100%{transform:translateY(0);}50%{transform:translateY(-16px);}}
+@keyframes float2{0%,100%{transform:translateY(0);}50%{transform:translateY(14px);}}
+.core-ring{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:260px;height:260px;border-radius:50%;
+  border:1px dashed rgba(79,214,255,0.25);
+  animation:spin 24s linear infinite;
+}
+.core-ring::before{
+  content:'';position:absolute;top:-1px;left:50%;width:8px;height:8px;background:var(--cyan);
+  border-radius:50%;transform:translateX(-50%);box-shadow:0 0 12px var(--cyan);
+}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg);}}
+.core-logo{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:150px;height:150px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, rgba(79,214,255,0.18), rgba(9,13,25,0.9));
+  border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.5rem;
+  background-clip:padding-box;
+}
+.core-logo span{background:linear-gradient(100deg,var(--chrome),var(--blue),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent;}
+
+/* ---------- SECTION SHARED ---------- */
+section{position:relative;z-index:1;padding:120px 0;}
+.section-head{max-width:640px;margin-bottom:64px;}
+.tag{
+  font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--cyan);margin-bottom:14px;display:block;
+}
+.section-head h2{font-size:clamp(1.9rem,3.4vw,2.7rem);font-weight:700;line-height:1.15;}
+.section-head p{color:var(--text-dim);margin-top:16px;font-size:1.02rem;line-height:1.6;}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease, transform .8s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+
+/* ---------- SERVICES ---------- */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.service-card{
+  border:1px solid var(--line);border-radius:var(--radius);padding:36px 30px;
+  background:linear-gradient(160deg, rgba(20,30,55,0.5), rgba(8,12,24,0.4));
+  transition:transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+  position:relative;overflow:hidden;
+}
+.service-card::before{
+  content:'';position:absolute;inset:0;opacity:0;
+  background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%), rgba(79,214,255,0.1), transparent 60%);
+  transition:opacity .3s ease;pointer-events:none;
+}
+.service-card:hover::before{opacity:1;}
+.service-card:hover{transform:translateY(-8px);border-color:rgba(79,214,255,0.35);box-shadow:0 20px 50px rgba(0,0,0,0.45);}
+.service-icon{
+  width:54px;height:54px;border-radius:14px;
+  background:linear-gradient(135deg, rgba(47,111,237,0.25), rgba(79,214,255,0.12));
+  border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;margin-bottom:22px;
+}
+.service-icon svg{width:26px;height:26px;stroke:var(--cyan);}
+.service-card h3{font-size:1.2rem;margin-bottom:10px;}
+.service-card p{color:var(--text-dim);font-size:.92rem;line-height:1.6;margin-bottom:18px;}
+.service-list{display:flex;flex-direction:column;gap:8px;}
+.service-list li{font-size:.82rem;color:var(--text-dim);display:flex;align-items:center;gap:8px;}
+.service-list li::before{content:'';width:5px;height:5px;background:var(--cyan);border-radius:50%;flex:none;}
+
+/* ---------- PROCESS ---------- */
+.process{position:relative;}
+.process-line{
+  position:absolute;top:26px;left:0;right:0;height:1px;
+  background:linear-gradient(90deg, transparent, var(--line) 10%, var(--line) 90%, transparent);
+  z-index:0;
+}
+.process-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;position:relative;z-index:1;}
+.process-step{padding-top:0;}
+.step-num{
+  width:52px;height:52px;border-radius:50%;
+  background:var(--navy2);border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'JetBrains Mono',monospace;color:var(--cyan);font-size:.85rem;margin-bottom:22px;
+}
+.process-step h4{font-size:1.05rem;margin-bottom:8px;}
+.process-step p{font-size:.85rem;color:var(--text-dim);line-height:1.6;}
+
+/* ---------- ABOUT / WHY ---------- */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+.about-visual{
+  border-radius:20px;border:1px solid var(--line);padding:2px;
+  background:linear-gradient(140deg, rgba(47,111,237,0.35), rgba(79,214,255,0.08));
+}
+.about-visual-inner{
+  border-radius:18px;background:var(--navy);padding:40px;
+  display:grid;grid-template-columns:1fr 1fr;gap:20px;
+}
+.mini-stat{padding:22px;border-radius:14px;background:rgba(255,255,255,0.03);border:1px solid var(--line);}
+.mini-stat b{font-family:'Space Grotesk',sans-serif;font-size:1.9rem;display:block;
+  background:linear-gradient(100deg,var(--chrome),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent;}
+.mini-stat span{font-size:.78rem;color:var(--text-dim);}
+.about-copy p{color:var(--text-dim);line-height:1.75;margin-bottom:18px;font-size:1rem;}
+.check-list{margin-top:26px;display:flex;flex-direction:column;gap:14px;}
+.check-list li{display:flex;gap:12px;align-items:flex-start;font-size:.95rem;color:var(--text);}
+.check-list svg{flex:none;width:20px;height:20px;stroke:var(--cyan);margin-top:1px;}
+
+/* ---------- PORTFOLIO / SHOWCASE ---------- */
+.showcase-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.showcase-card{
+  border-radius:var(--radius);border:1px solid var(--line);overflow:hidden;
+  background:var(--navy2);transition:transform .35s ease, box-shadow .35s ease;
+}
+.showcase-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,0.4);}
+.showcase-thumb{
+  height:170px;display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.showcase-thumb.t1{background:linear-gradient(135deg,#0e2350,#123a6b);}
+.showcase-thumb.t2{background:linear-gradient(135deg,#101c3d,#1a2f5e);}
+.showcase-thumb.t3{background:linear-gradient(135deg,#0c1a38,#173a63);}
+.showcase-thumb svg{width:52px;height:52px;stroke:var(--cyan);opacity:.85;}
+.showcase-body{padding:22px 24px 26px;}
+.showcase-body span.cat{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--cyan);letter-spacing:.1em;text-transform:uppercase;}
+.showcase-body h4{margin-top:10px;font-size:1.08rem;}
+.showcase-body p{margin-top:8px;font-size:.85rem;color:var(--text-dim);line-height:1.55;}
+
+/* ---------- TESTIMONIAL / CTA STRIP ---------- */
+.cta-strip{
+  border-radius:24px;border:1px solid var(--line);
+  background:linear-gradient(120deg, rgba(20,32,60,0.7), rgba(10,15,30,0.7));
+  padding:64px 56px;text-align:center;position:relative;overflow:hidden;
+}
+.cta-strip::before{
+  content:'';position:absolute;width:400px;height:400px;background:var(--blue);opacity:.18;filter:blur(100px);
+  top:-140px;left:50%;transform:translateX(-50%);
+}
+.cta-strip h2{font-size:clamp(1.7rem,3vw,2.3rem);margin-bottom:16px;position:relative;}
+.cta-strip p{color:var(--text-dim);max-width:520px;margin:0 auto 32px;position:relative;}
+.cta-strip .btn-primary{position:relative;}
+
+/* ---------- CONTACT ---------- */
+.contact-grid{display:grid;grid-template-columns:0.9fr 1.1fr;gap:56px;}
+.contact-info-card{
+  border:1px solid var(--line);border-radius:var(--radius);padding:34px;
+  background:linear-gradient(160deg, rgba(20,30,55,0.5), rgba(8,12,24,0.4));
+  margin-bottom:18px;
+}
+.contact-info-card h4{font-size:.95rem;margin-bottom:6px;}
+.contact-info-card p, .contact-info-card a{font-size:.88rem;color:var(--text-dim);}
+.contact-info-card a:hover{color:var(--cyan);}
+.contact-row{display:flex;gap:16px;align-items:flex-start;}
+.contact-row .icon{
+  width:44px;height:44px;border-radius:12px;flex:none;
+  background:rgba(79,214,255,0.08);border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;
+}
+.contact-row .icon svg{width:20px;height:20px;stroke:var(--cyan);}
+
+form.contact-form{
+  border:1px solid var(--line);border-radius:var(--radius);padding:38px;
+  background:linear-gradient(160deg, rgba(20,30,55,0.5), rgba(8,12,24,0.4));
+}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px;}
+.field{display:flex;flex-direction:column;gap:8px;}
+.field label{font-size:.8rem;color:var(--text-dim);}
+.field input, .field textarea{
+  background:rgba(255,255,255,0.03);border:1px solid var(--line);border-radius:10px;
+  padding:13px 14px;color:var(--text);font-family:'Inter',sans-serif;font-size:.92rem;
+  transition:border-color .25s ease, background .25s ease;
+}
+.field input:focus, .field textarea:focus{outline:none;border-color:var(--cyan);background:rgba(79,214,255,0.04);}
+.field textarea{resize:vertical;min-height:120px;}
+.form-status{margin-top:14px;font-size:.85rem;min-height:20px;}
+.form-status.ok{color:#63e6a3;}
+.form-status.err{color:#ff8080;}
+.submit-btn{width:100%;justify-content:center;margin-top:6px;}
+
+/* ---------- FOOTER ---------- */
+footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:60px 0 34px;}
+.footer-top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;padding-bottom:44px;}
+.footer-brand p{color:var(--text-dim);font-size:.88rem;max-width:280px;margin-top:14px;line-height:1.6;}
+.footer-cols{display:flex;gap:64px;flex-wrap:wrap;}
+.footer-col h5{font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-dim);margin-bottom:16px;}
+.footer-col a{display:block;font-size:.9rem;color:var(--text);margin-bottom:11px;transition:color .2s;}
+.footer-col a:hover{color:var(--cyan);}
+.footer-bottom{
+  border-top:1px solid var(--line);padding-top:26px;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+  font-size:.8rem;color:var(--text-dim);
+}
+.social-row{display:flex;gap:12px;}
+.social-row a{
+  width:38px;height:38px;border-radius:50%;border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;transition:.25s;
+}
+.social-row a:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-3px);}
+.social-row svg{width:16px;height:16px;}
+
+/* ---------- FLOATING BUTTONS ---------- */
+.floating-col{position:fixed;right:26px;bottom:26px;z-index:150;display:flex;flex-direction:column;gap:14px;align-items:flex-end;}
+.fab{
+  width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,0.45);transition:transform .3s ease, box-shadow .3s ease;
+  border:none;position:relative;
+}
+.fab-whatsapp{background:#25D366;}
+.fab-whatsapp svg{width:28px;height:28px;fill:#fff;}
+.fab-whatsapp::after{
+  content:'';position:absolute;inset:0;border-radius:50%;background:#25D366;
+  animation:pulseFab 2.2s infinite;z-index:-1;
+}
+@keyframes pulseFab{0%{transform:scale(1);opacity:.6;}100%{transform:scale(1.7);opacity:0;}}
+.fab:hover{transform:translateY(-4px) scale(1.06);box-shadow:0 16px 34px rgba(0,0,0,0.55);}
+.fab-top{
+  background:var(--navy2);border:1px solid var(--line);opacity:0;pointer-events:none;transform:translateY(10px);
+}
+.fab-top.show{opacity:1;pointer-events:auto;transform:translateY(0);}
+.fab-top svg{width:20px;height:20px;stroke:var(--cyan);}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:980px){
+  .hero-inner{grid-template-columns:1fr;}
+  .hero-visual{height:340px;order:-1;}
+  .services-grid{grid-template-columns:repeat(2,1fr);}
+  .process-grid{grid-template-columns:repeat(2,1fr);row-gap:44px;}
+  .process-line{display:none;}
+  .about-grid{grid-template-columns:1fr;}
+  .showcase-grid{grid-template-columns:repeat(2,1fr);}
+  .contact-grid{grid-template-columns:1fr;}
+}
+@media (max-width:720px){
+  .nav-links, .nav-cta{display:none;}
+  .burger{display:flex;}
+  .hero{padding-top:120px;}
+  .hero-stats{gap:24px;}
+  .services-grid{grid-template-columns:1fr;}
+  .showcase-grid{grid-template-columns:1fr;}
+  .form-row{grid-template-columns:1fr;}
+  .cta-strip{padding:48px 26px;}
+  .footer-top{flex-direction:column;}
+  .footer-cols{gap:40px;}
+  section{padding:88px 0;}
+}
+@media (max-width:420px){
+  .wrap{padding:0 18px;}
+  h1.hero-title{font-size:2.3rem;}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="glow-orb one"></div>
+<div class="glow-orb two"></div>
+<div class="glow-orb three"></div>
+
+<!-- NAV -->
+<header id="header">
+  <div class="wrap nav">
+    <a href="#top" class="brand">
+      <span class="brand-mark">ASP</span>
+      <span>ASP TECH GROUP<small>INNOVATE · DEVELOP · GROW</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#contact" class="nav-cta">Start a project</a>
+    <div class="burger" id="burger"><span></span><span></span><span></span></div>
+  </div>
+</header>
+
+<div class="mobile-backdrop" id="mobileBackdrop"></div>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services">Services</a>
+  <a href="#process">Process</a>
+  <a href="#about">About</a>
+  <a href="#work">Work</a>
+  <a href="#contact">Contact</a>
+  <a href="#contact" class="nav-cta">Start a project</a>
+  <div class="mobile-menu-foot">
+    Salem, Tamil Nadu, India<br>+91 76392 68800
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap hero-inner">
+    <div>
+      <span class="eyebrow"><span class="dot"></span>Now booking new projects</span>
+      <h1 class="hero-title">We build <span class="grad">websites, apps &amp; content</span> that grow your business</h1>
+      <p class="hero-sub">ASP Tech Group is a full-service digital studio — web development, app development, and content creation, all under one roof. Your vision, our technology.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Start a project →</a>
+        <a href="https://wa.me/917639268800" target="_blank" class="btn btn-ghost">Chat on WhatsApp</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>3</b><span>Core Services</span></div>
+        <div class="stat"><b>100%</b><span>Custom Built</span></div>
+        <div class="stat"><b>24/7</b><span>Support Line</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="core-ring"></div>
+      <div class="core-logo"><span>ASP</span></div>
+      <div class="orbit-card oc1">
+        <h4>💻 Web Development</h4>
+        <p>Fast, responsive sites built to convert.</p>
+      </div>
+      <div class="orbit-card oc2">
+        <h4>📱 App Development</h4>
+        <p>iOS &amp; Android apps that feel native.</p>
+      </div>
+      <div class="orbit-card oc3">
+        <h4>🎬 Content Creation</h4>
+        <p>Video &amp; visuals that get attention.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="tag">What we do</span>
+      <h2>One team. Every piece of your digital presence.</h2>
+      <p>From your first line of code to your next viral post — we plan, build, and ship it.</p>
+    </div>
+    <div class="services-grid">
+
+      <div class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg></div>
+        <h3>Web Development</h3>
+        <p>Custom, modern websites that are fast, responsive, and built to turn visitors into customers.</p>
+        <ul class="service-list">
+          <li>Business &amp; portfolio websites</li>
+          <li>E-commerce &amp; online stores</li>
+          <li>Landing pages &amp; web apps</li>
+          <li>Admin dashboards</li>
+        </ul>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg></div>
+        <h3>App Development</h3>
+        <p>Smooth, reliable mobile apps for Android and iOS, designed around how your users actually work.</p>
+        <ul class="service-list">
+          <li>Android &amp; iOS apps</li>
+          <li>Cross-platform builds</li>
+          <li>UI/UX design</li>
+          <li>App maintenance &amp; updates</li>
+        </ul>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2"></rect></svg></div>
+        <h3>Content Creation</h3>
+        <p>Scroll-stopping video editing and content designed to build your brand and grow your audience.</p>
+        <ul class="service-list">
+          <li>Video editing &amp; reels</li>
+          <li>Social media content</li>
+          <li>Brand graphics</li>
+          <li>Promo &amp; ad videos</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="tag">How we work</span>
+      <h2>A clear process, from idea to launch</h2>
+    </div>
+    <div class="process">
+      <div class="process-line"></div>
+      <div class="process-grid">
+        <div class="process-step reveal">
+          <div class="step-num">01</div>
+          <h4>Discovery</h4>
+          <p>We learn about your business, goals, and audience before writing a single line of code.</p>
+        </div>
+        <div class="process-step reveal">
+          <div class="step-num">02</div>
+          <h4>Design</h4>
+          <p>We design a look and flow that matches your brand and feels effortless to use.</p>
+        </div>
+        <div class="process-step reveal">
+          <div class="step-num">03</div>
+          <h4>Build</h4>
+          <p>We develop your website, app, or content with clean code and careful attention to detail.</p>
+        </div>
+        <div class="process-step reveal">
+          <div class="step-num">04</div>
+          <h4>Testing &amp; Security</h4>
+          <p>We test across devices and browsers, fix bugs, and secure your site or app before it ever goes live.</p>
+        </div>
+        <div class="process-step reveal">
+          <div class="step-num">05</div>
+          <h4>Launch &amp; Support</h4>
+          <p>We ship it, then stay close for updates, fixes, and whatever comes next.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about-visual reveal">
+      <div class="about-visual-inner">
+        <div class="mini-stat"><b>Web</b><span>Development</span></div>
+        <div class="mini-stat"><b>App</b><span>Development</span></div>
+        <div class="mini-stat"><b>Content</b><span>Creation</span></div>
+        <div class="mini-stat"><b>Support</b><span>After launch</span></div>
+      </div>
+    </div>
+    <div class="about-copy reveal">
+      <span class="tag">Why ASP Tech Group</span>
+      <h2 style="font-size:clamp(1.7rem,3vw,2.3rem);margin-bottom:18px;">Built by developers who care about the details</h2>
+      <p>We're a young, hands-on team that treats every project like it's our own. No templates copy-pasted for every client — every website, app, and video is planned and built around what your business actually needs.</p>
+      <p>Whether you're a small shop needing your first website or a growing brand that needs an app and steady content, we work with you from the first sketch to the final launch.</p>
+      <ul class="check-list">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Direct communication, no middlemen</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Mobile-first, fast-loading builds</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Ongoing support after launch</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- WORK / SHOWCASE -->
+<section id="work">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="tag">What we build</span>
+      <h2>A look at the kind of work we deliver</h2>
+      <p>Every project is custom — here's the range of what we build across web, app, and content.</p>
+    </div>
+    <div class="showcase-grid">
+      <div class="showcase-card reveal">
+        <div class="showcase-thumb t1"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg></div>
+        <div class="showcase-body">
+          <span class="cat">Web Development</span>
+          <h4>E-commerce &amp; Business Sites</h4>
+          <p>Product-ready online stores and business websites with clean checkout flows and fast load times.</p>
+        </div>
+      </div>
+      <div class="showcase-card reveal">
+        <div class="showcase-thumb t2"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg></div>
+        <div class="showcase-body">
+          <span class="cat">App Development</span>
+          <h4>Android &amp; iOS Apps</h4>
+          <p>Custom mobile apps with smooth navigation, built for real users on real devices.</p>
+        </div>
+      </div>
+      <div class="showcase-card reveal">
+        <div class="showcase-thumb t3"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2"></rect></svg></div>
+        <div class="showcase-body">
+          <span class="cat">Content Creation</span>
+          <h4>Reels, Ads &amp; Brand Videos</h4>
+          <p>Edited video content built for social media, product promos, and brand storytelling.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA STRIP -->
+<section>
+  <div class="wrap">
+    <div class="cta-strip reveal">
+      <h2>Have a project in mind?</h2>
+      <p>Tell us what you're building — we'll get back to you with a plan, timeline, and cost.</p>
+      <a href="#contact" class="btn btn-primary">Get a free quote →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="tag">Get in touch</span>
+      <h2>Let's build something together</h2>
+      <p>Fill out the form or message us directly — we usually reply within a few hours.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="contact-info-card">
+          <div class="contact-row">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></div>
+            <div><h4>Call us</h4><a href="tel:+917639268800">+91 76392 68800</a></div>
+          </div>
+        </div>
+        <div class="contact-info-card">
+          <div class="contact-row">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></div>
+            <div><h4>WhatsApp</h4><a href="https://wa.me/917639268800" target="_blank">Chat with us instantly</a></div>
+          </div>
+        </div>
+        <div class="contact-info-card">
+          <div class="contact-row">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></div>
+            <div><h4>Response time</h4><p>Usually within a few hours, every day.</p></div>
+          </div>
+        </div>
+        <div class="contact-info-card">
+          <div class="contact-row">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg></div>
+            <div><h4>Location</h4><p>Salem, Tamil Nadu, India</p></div>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact-form reveal" id="contactForm" action="https://formspree.io/f/mykqeklk" method="POST">
+        <div class="form-row">
+          <div class="field">
+            <label for="name">Full name</label>
+            <input type="text" id="name" name="name" placeholder="Your name" required>
+          </div>
+          <div class="field">
+            <label for="phone">Mobile number</label>
+            <input type="tel" id="phone" name="phone" placeholder="+91 00000 00000" required>
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:18px;">
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+        </div>
+        <div class="field" style="margin-bottom:6px;">
+          <label for="message">Subject / project details</label>
+          <textarea id="message" name="message" placeholder="Tell us what you'd like to build..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary submit-btn" id="submitBtn">Send message →</button>
+        <div class="form-status" id="formStatus"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#top" class="brand">
+          <span class="brand-mark">ASP</span>
+          <span>ASP TECH GROUP</span>
+        </a>
+        <p>Web development, app development, and content creation — your vision, our technology.</p>
+        <div class="social-row" style="margin-top:20px;">
+          <a href="https://wa.me/917639268800" target="_blank" title="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg></a>
+          <a href="tel:+917639268800" title="Call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></a>
+        </div>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h5>Services</h5>
+          <a href="#services">Web Development</a>
+          <a href="#services">App Development</a>
+          <a href="#services">Content Creation</a>
+        </div>
+        <div class="footer-col">
+          <h5>Company</h5>
+          <a href="#about">About</a>
+          <a href="#work">Our Work</a>
+          <a href="#process">Process</a>
+        </div>
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <a href="tel:+917639268800">+91 76392 68800</a>
+          <a href="https://wa.me/917639268800" target="_blank">WhatsApp</a>
+          <a href="#" style="cursor:default;">Salem, Tamil Nadu, India</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> ASP Tech Group. All rights reserved.</span>
+      <span>Your Vision, Our Technology</span>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING BUTTONS -->
+<div class="floating-col">
+  <button class="fab fab-top" id="toTop" title="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+  </button>
+  <a href="https://wa.me/917639268800" target="_blank" class="fab fab-whatsapp" title="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.28-1.38a9.9 9.9 0 0 0 4.76 1.21h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m0 1.67c2.24 0 4.35.87 5.93 2.45a8.23 8.23 0 0 1 2.42 5.85c0 4.56-3.71 8.27-8.35 8.27a8.3 8.3 0 0 1-4.22-1.15l-.3-.18-3.13.82.84-3.05-.2-.31a8.2 8.2 0 0 1-1.27-4.4c0-4.56 3.71-8.3 8.28-8.3M8.53 6.98c-.16 0-.43.06-.66.31-.22.25-.86.84-.86 2.05 0 1.21.88 2.38 1 2.55.12.16 1.72 2.7 4.29 3.72 2.13.85 2.4.68 2.85.65.45-.04 1.44-.59 1.64-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.45-.28-.24-.12-1.44-.71-1.66-.79-.22-.08-.39-.12-.55.12-.16.24-.63.79-.78.95-.14.16-.29.18-.53.06-.24-.12-1.02-.38-1.95-1.21-.72-.64-1.2-1.44-1.35-1.68-.14-.24-.02-.37.11-.49.11-.11.24-.29.37-.43.12-.15.16-.25.24-.41.08-.16.04-.31-.02-.43-.06-.12-.55-1.35-.76-1.85-.2-.48-.4-.42-.55-.42h-.47z"></path></svg>
+  </a>
+</div>
+
+<script>
+// header scroll state
+const header = document.getElementById('header');
+const toTopBtn = document.getElementById('toTop');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 20);
+  toTopBtn.classList.toggle('show', window.scrollY > 500);
+});
+toTopBtn.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+// hamburger menu
+const burger = document.getElementById('burger');
+const mobileMenu = document.getElementById('mobileMenu');
+const mobileBackdrop = document.getElementById('mobileBackdrop');
+function closeMenu(){
+  burger.classList.remove('active');
+  mobileMenu.classList.remove('open');
+  mobileBackdrop.classList.remove('open');
+}
+burger.addEventListener('click', () => {
+  burger.classList.toggle('active');
+  mobileMenu.classList.toggle('open');
+  mobileBackdrop.classList.toggle('open');
+});
+mobileBackdrop.addEventListener('click', closeMenu);
+document.querySelectorAll('.mobile-menu a').forEach(a => a.addEventListener('click', closeMenu));
+
+// scroll reveal
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+}, {threshold:0.15});
+revealEls.forEach(el => io.observe(el));
+
+// card tilt light-follow
+document.querySelectorAll('.service-card').forEach(card => {
+  card.addEventListener('mousemove', (e) => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  });
+});
+
+// footer year
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// contact form -> formspree via fetch (stays on page)
+const form = document.getElementById('contactForm');
+const status = document.getElementById('formStatus');
+const submitBtn = document.getElementById('submitBtn');
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  submitBtn.textContent = 'Sending...';
+  submitBtn.disabled = true;
+  try {
+    const res = await fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    });
+    if (res.ok) {
+      status.textContent = "Thanks! Your message has been sent — we'll get back to you soon.";
+      status.className = 'form-status ok';
+      form.reset();
+    } else {
+      status.textContent = 'Something went wrong. Please try WhatsApp instead.';
+      status.className = 'form-status err';
+    }
+  } catch (err) {
+    status.textContent = 'Network error. Please try WhatsApp instead.';
+    status.className = 'form-status err';
+  }
+  submitBtn.textContent = 'Send message →';
+  submitBtn.disabled = false;
+});
+</script>
+
+</body>
+</html>
